@@ -73,9 +73,24 @@ setInterval(() => {
     }, 1000);
 }, 5000);
 
-externalGetRequest("https://discord.com/api/v10/invites/8446kQEu73?with_counts=true&with_expiration=true", (res) => {
+externalGetRequest("https://discord.com/api/v10/invites/solarflareciv?with_counts=true&with_expiration=true", (res) => {
     if (res.approximate_member_count) {
         document.getElementById("online-count").innerHTML = res.approximate_presence_count + " Online";
         document.getElementById("member-count").innerHTML = res.approximate_member_count + " Members";
     }
 })
+
+function staffBuilder(obj) {
+    track.innerHTML += 
+            `<div class="staff-card">
+              <img src="./images/staff/` + obj.name.toLowerCase().split(" ").join("_") + `.` + obj.imgType + `" alt="` + obj.name + `" class="staff-pfp"/>
+              <div class="staff-role">` + obj.role + `</div>
+              <div class="staff-name">` + obj.name + `</div>
+              <div class="staff-desc">` + obj.desc + `</div>
+            </div>`;
+}
+
+staffBuilder({imgType: "png", name: "SpaxxV", role: "Owner", desc: "Current owner of Solarflare, also works as the lead developer. Outside of the server, speedruns Minecraft & plays Geometry Dash."});
+staffBuilder({imgType: "gif", name: "Spocxii", role: "Admin", desc: "Solarflare's official sound designer. Possibly the WORST PvPer on the staff team."});
+staffBuilder({imgType: "png", name: "Astrid", role: "Admin", desc: "Constantly both scared and a Minecraft nerd. Frequently asks, \"who would even join solarflare staff team?\""});
+staffBuilder({imgType: "png", name: "Daturkey2", role: "Admin", desc: "Solarflare's local quick drop. I have a wife though."});

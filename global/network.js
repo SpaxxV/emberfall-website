@@ -1,4 +1,8 @@
-const serverAddress = "https://api.emberfallevents.com/";
+const serverAddress = "https://api.solarflareciv.com/";
+// const serverAddress = "http://localhost/";
+function apiLinkFor(resource) {
+    return serverAddress + resource;
+}
 async function externalGetRequest(url, callback) {
     const response = await fetch(url, {
         method : "GET"

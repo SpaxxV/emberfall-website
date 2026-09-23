@@ -23,7 +23,7 @@ function cma() {
         password: password.value
     }, (res) => {
         if (res.success) {
-            window.location.replace("https://www.emberfallevents.com/modview/login/");
+            handleRedirect(linkFor("modview/login/", true), "_replace");
         } else {
             document.getElementById("error").innerHTML = res.message;
         }

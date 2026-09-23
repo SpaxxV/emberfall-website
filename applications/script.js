@@ -22,7 +22,7 @@ if (state != undefined && state.startsWith("z")) {
 }
 
 if (rel == "staff") {
-    document.getElementById("login").href = "https://discord.com/oauth2/authorize?client_id=1493641488431710238&response_type=code&redirect_uri=https%3A%2F%2Femberfallevents.com%2Fapplications%2F&scope=identify+guilds.members.read&state=z" + Date.now();
+    document.getElementById("login").href = "https://discord.com/oauth2/authorize?client_id=1493641488431710238&response_type=code&redirect_uri=https%3A%2F%2Fsolarflareciv.com%2Fapplications%2F&scope=identify+guilds.members.read&state=z" + Date.now();
     document.getElementById("landingTitle").innerHTML = "Staff Applications";
 }
 
@@ -31,9 +31,9 @@ let userData = {};
 
 function applyForEvent(eid) {
     if (userVerified) {
-        window.location.assign("https://www.emberfallevents.com/applications/apply/?id=" + eid);
+        handleRedirect(linkFor("applications/apply/", true) + "?id=" + eid, "_self");
     } else {
-        window.location.assign("https://discord.com/oauth2/authorize?client_id=1493641488431710238&response_type=code&redirect_uri=https%3A%2F%2Femberfallevents.com%2Fapplications%2F&scope=identify+guilds.members.read&state=" + eid);
+        window.location.assign("https://discord.com/oauth2/authorize?client_id=1493641488431710238&response_type=code&redirect_uri=https%3A%2F%2Fsolarflareciv.com%2Fapplications%2F&scope=identify+guilds.members.read&state=" + eid);
     }
 }
 
@@ -91,15 +91,14 @@ function showEvent(id) {
 }
 
 function viewEvent(id) {
-    window.location.assign("https://www.emberfallevents.com/applications/view/?id=" + userData.applications.event[id]);
+    handleRedirect(linkFor("applications/view/", true) + "?id=" + userData.applications.event[id], "_self");
 }
 
 async function loadEvents() {
     postRequest("events/list/", {}, async (res) => {
         if (res.success) {
             let events = res.data;
-            if (rel == "staff") events = ["176ef3b9756b1bd4","3c50c23d7131de0f","532a4597d96838dd","20aa26af5432664a","b0e1bd1f55895e5d","29ebd9bb717804a0","90f59f482efbf9ae","ce234e6d17c53010"];
-            let str = ``;
+            if (rel == "staff") events = ["176ef3b9756b1bd4","3c50c23d7131de0f","532a4597d96838dd","20aa26af5432664a","b0e1bd1f55895e5d","29ebd9bb717804a0","ce234e6d17c53010"];
             for (let i = 0; i < events.length; i++) {
                 let eid = events[i];
                 await postRequest("events/data/", {
@@ -113,7 +112,7 @@ async function loadEvents() {
                             <img src="../images/loading.gif" style="position: relative; width: 300px; height: 400px; top: -50px; left: 50px;" id="loade` + i + `">
                             <div style="position: absolute; display: none;" id="contente` + i + `">
                                 <div class="listing-bg"> 
-                                    <img src="` + res.data.background43 + `" style="width: 100%; height: 100%; visibility: ` + ((res.data.background43 == "") ? "hidden" : "visible") + `;" onload="showEvent(` + i + `);" onerror="showEvent(` + i + `);"/>
+                                    <img src="` + apiLinkFor(res.data.background43) + `" style="width: 100%; height: 100%; visibility: ` + ((res.data.background43 == "") ? "hidden" : "visible") + `;" onload="showEvent(` + i + `);" onerror="showEvent(` + i + `);"/>
                                 </div>
                                 <div class="listing-overlay"></div>
                                 <h4 class="listing-title">` + res.data.name + `</h4>

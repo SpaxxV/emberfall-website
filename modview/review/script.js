@@ -1,17 +1,17 @@
 const params = new URLSearchParams();
 const querystring = new URLSearchParams(window.location.search).toString();
-let target = "modview/review/"
+let target = linkFor("modview/review/", true);
 if (querystring.length > 0) target += "?" + querystring;
 params.append("r", target);
 
 if (!localStorage.getItem("key")) {
-    window.location.replace("https://www.emberfallevents.com/modview/login/?" + params.toString());
+    handleRedirect(linkFor("modview/login/", true) + "?" + params.toString(), "_replace");
 } else {
     postRequest("modview/v2/keystatus/", {
         hash: localStorage.getItem("key"),
     }, (res) => {
         if (!res.success) {
-            window.location.replace("https://www.emberfallevents.com/modview/login/?" + params.toString());
+            handleRedirect(linkFor("modview/login/", true) + "?" + params.toString(), "_replace");
         } else {
             downloadModviewJS();
         }

@@ -26,7 +26,7 @@ const querystring = new URLSearchParams(window.location.search);
 const eid = querystring.get("id");
 if (eid == undefined) {
     disableUnload = true;
-    window.location.replace("https://www.emberfallevents.com/applications/");
+    handleRedirect(linkFor("applications/", true), "_replace");
 }
 
 const localuserappdata = localStorage.getItem("app" + eid);
@@ -49,7 +49,7 @@ setTimeout(() => {
                     const closed = eventdata.closetime < Date.now();
                     if (closed) {
                         disableUnload = true;
-                        window.location.replace("https://www.emberfallevents.com/applications/");
+                        handleRedirect(linkFor("applications/", true), "_replace");
                     }
                     document.getElementById("title").innerHTML = eventdata.name;
                     postRequest("events/appdata/", {
@@ -80,17 +80,17 @@ setTimeout(() => {
                             }
                         } else {
                             disableUnload = true;
-                            window.location.replace("https://www.emberfallevents.com/applications/");
+                            handleRedirect(linkFor("applications/", true), "_replace");
                         }
                     });
                 } else {
                     disableUnload = true;
-                    window.location.replace("https://www.emberfallevents.com/applications/");
+                    handleRedirect(linkFor("applications/", true), "_replace");
                 }
             });
         } else {
             disableUnload = true;
-            window.location.replace("https://www.emberfallevents.com/applications/");
+            handleRedirect(linkFor("applications/", true), "_replace");
         }
     });
 }, 100);
@@ -212,7 +212,7 @@ function submit() {
         }, (res) => {
             if (res.success) {
                 disableUnload = true;
-                window.location.assign("https://www.emberfallevents.com/applications/");
+                handleRedirect(linkFor("applications/", true), "_self");
             }
         });
     } else {
@@ -250,7 +250,7 @@ function autosave() {
 function savedraft() {
     autosave();
     disableUnload = true;
-    window.location.assign("https://www.emberfallevents.com/applications/");
+    handleRedirect(linkFor("applications/", true), "_self");
 }
 
 setInterval(() => {

@@ -25,14 +25,14 @@ setTimeout(() => {
                         loadUserData();
                         document.getElementById("questionContainer").style.visibility = "visible";
                     } else {
-                        window.location.replace("https://www.emberfallevents.com/applications/");
+                        handleRedirect(linkFor("applications/", true), "_replace");
                     }
                 });
             } else {
-                window.location.replace("https://www.emberfallevents.com/applications/");
+                handleRedirect(linkFor("applications/", true), "_replace");
             }
         } else {
-            window.location.replace("https://www.emberfallevents.com/applications/");
+            handleRedirect(linkFor("applications/", true), "_replace");
         }
     });
 }, 100);

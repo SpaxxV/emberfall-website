@@ -2,17 +2,18 @@
     CSS VARIABLES & RESET
 ───────────────────────────────────────────── */
 :root {
-    --bg:        #0e0e0e;
-    --mid:   #121212;
-    --surface:   #161616;
-    --surface2:  #1e1e1e;
-    --border:    rgba(255,255,255,0.07);
-    --orange:    #f4640a;
-    --orange-dim:#b84a06;
+    --bg:         #0e0e0e;
+    --mid:        #121212;
+    --surface:    #161616;
+    --surface2:   #1e1e1e;
+    --border:     rgba(255,255,255,0.07);
+    --orange:     #ea9416;
+    --orange-dim: #de890e;
+    --orange-hov: #c17008;
     --orange-glow:rgba(244,100,10,0.18);
-    --text:      #f0ece6;
-    --muted:     #acaaa8;
-    --white:     #ffffff;
+    --text:       #f0ece6;
+    --muted:      #acaaa8;
+    --white:      #ffffff;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -45,15 +46,24 @@ textarea {
     left: 0;
     right: 0;
     z-index: 1000;
-    padding: 0 25px;
+    padding: 0 0;
     height: 68px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
     background: rgba(10, 10, 10, 0.2);
     backdrop-filter: blur(9px);
     border-bottom: 1px solid transparent;
     transition: background 0.4s, backdrop-filter 0.4s, border-color 0.4s;
+}
+
+.navbar-cont {
+    top: 0px;
+    position: absolute;
+    width: 100%;
+    padding: 0 0;
+    height: 68px;
+    display: flex;
+    justify-content: center;
 }
 
 .navbar-spacer {
@@ -69,23 +79,14 @@ textarea {
 
 .nav-logo {
     position: relative;
+    padding-left: 25px;
     top: 1px;
     font-family: "Bebas Neue", sans-serif;
     font-size: clamp(1.5rem, 5vw, 2rem);
     letter-spacing: 0.12em;
     color: var(--white);
     display: flex;
-    align-items: center;
     gap: 10px;
-}
-
-.nav-logo-mark {
-    position: relative;
-    top: -2px;
-    width: 40px;
-    height: 32px;
-    /* background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dim) 100%); */
-    border-radius: 8px;
 }
 
 .nav-links {
@@ -138,7 +139,7 @@ textarea {
     transition: background 0.2s, transform 0.2s;
 }
 
-.nav-cta:hover { background: #e05508; transform: translateY(-1px); }
+.nav-cta:hover { background: var(--orange-hov); transform: translateY(-1px); }
 
 .landing {
     position: relative;
@@ -304,7 +305,7 @@ section {
 }
 
 .btn-primary:hover {
-    background: #e05508;
+    background: var(--orange-hov);
     transform: translateY(-2px);
     box-shadow: 0 8px 30px rgba(244,100,10,0.35);
 }
@@ -372,8 +373,8 @@ section {
 }
 
 .discord-icon {
-    width: 52px;
-    height: 52px;
+    width: 100px;
+    height: 100px;
     background: #5865F2;
     border-radius: 14px;
     display: flex;

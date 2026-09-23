@@ -3,7 +3,7 @@ const password = document.getElementById("password");
 const params = new URLSearchParams(window.location.search);
 let redirect = params.get("r");
 if (redirect == undefined) {
-    redirect = "modview/"
+    redirect = linkFor("modview/", true)
 }
 
 function login() {
@@ -14,7 +14,7 @@ function login() {
     }, (res) => {
         if (res.success) {
             localStorage.setItem("key", res.data.lhash);
-            window.location.replace("https://www.emberfallevents.com/" + redirect);
+            handleRedirect(redirect, "_replace");
         } else {
             document.getElementById("error").innerHTML = res.message;
         }
@@ -26,7 +26,7 @@ if (localStorage.getItem("key")) {
         hash: localStorage.getItem("key"),
     }, (res) => {
         if (res.success) {
-            window.location.replace("https://www.emberfallevents.com/" + redirect);
+            handleRedirect(redirect, "_replace");
         }
     });
 }
