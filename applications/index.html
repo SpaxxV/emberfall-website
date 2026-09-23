@@ -17,9 +17,6 @@
   </head>
   <body>
     <nav class="navbar" id="navbar">
-      <a onclick="handleRedirect(linkFor('', true), '_self');" class="nav-logo">
-        SOLARFLARE
-      </a>
       <div class="navbar-cont">
         <ul class="nav-links nav-r">
           <li><a onclick="handleRedirect(linkFor('applications/', true), '_self');" class="nav-link">Events</a></li>
@@ -28,6 +25,9 @@
           <li><a onclick="handleRedirect(linkFor('', true) + '#staff', '_self');" class="nav-link">Staff</a></li>
         </ul>
       </div>
+      <a onclick="handleRedirect(linkFor('', true), '_self');" class="nav-logo">
+        SOLARFLARE
+      </a>
     </nav>
 
     <section class="landing" id="landing">
@@ -58,7 +58,7 @@
     <footer class="footer" id="footer"></footer>
   </body>
 
-  <script src="../global/utils.js"></script>
+  <script src="../global/utils.js?r=1"></script>
   <script src="../global/network.js?r=7"></script>
   <script src="script.js?r=141"></script>
 </html>

@@ -1,6 +1,6 @@
 const urlLoc = "https://solarflareciv.com/"
 // const urlLoc = "H:/Emberfall/Client/";
-const appendIndex = true;
+const appendIndex = false;
 function linkFor(page, index) {
     return urlLoc + page + ((appendIndex && index) ? "index.html" : "");
 }
