@@ -98,7 +98,7 @@ async function loadEvents() {
     postRequest("events/list/", {}, async (res) => {
         if (res.success) {
             let events = res.data;
-            if (rel == "staff") events = ["176ef3b9756b1bd4","3c50c23d7131de0f","532a4597d96838dd","20aa26af5432664a","b0e1bd1f55895e5d","29ebd9bb717804a0","ce234e6d17c53010"];
+            if (rel == "staff") events = ["84d3f07bc0904426","f29a2d39c67a3268","09a8cba1a7bc5298","6f825cd50076ebdf","01a9bceaa2fa9df9"];
             for (let i = 0; i < events.length; i++) {
                 let eid = events[i];
                 await postRequest("events/data/", {
