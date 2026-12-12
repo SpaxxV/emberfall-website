@@ -39,9 +39,17 @@ function applyForEvent(eid) {
 
 function updatePageLogin() {
     if (userVerified) {
-        document.getElementById("login").innerHTML = "Apply for an event!";
+        if (rel == "staff") {
+            document.getElementById("login").innerHTML = "Apply now";
+            document.getElementById("altbutton").innerHTML = "Event Applications";
+            document.getElementById("altbutton").onclick = () => {
+                handleRedirect(linkFor('applications/', true), '_self');
+            }
+        }
+        else document.getElementById("login").innerHTML = "Apply for an event";
         document.getElementById("login").href = "#events";
         document.getElementById("login").target = "";
+        document.getElementById("altbutton").style.display = "inherit";
         if (state != undefined) {
             applyForEvent(state);
         }

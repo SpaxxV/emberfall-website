@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
-    <link rel="stylesheet" href="../style.css?r=111"/>
+    <link rel="stylesheet" href="../style.css?r=1"/>
     <link rel="icon" type="image/x-icon" href="../images/favicon.ico?r=7" sizes="128x128">
     <title>Solarflare Events - Applications</title>
   </head>
@@ -21,8 +21,8 @@
         <ul class="nav-links nav-r">
           <li><a onclick="handleRedirect(linkFor('applications/', true), '_self');" class="nav-link">Events</a></li>
           <li><a onclick="handleRedirect(linkFor('', true) + '#about', '_self');" class="nav-link">About</a></li>
-          <!-- <li><a href="https://ko-fi.com/emberfallevents" target="_blank" class="nav-link">Support Us</a></li> -->
-          <li><a onclick="handleRedirect(linkFor('', true) + '#staff', '_self');" class="nav-link">Staff</a></li>
+          <li><a href="https://www.patreon.com/join/SolarflareEvents" target="_blank" class="nav-link">Support Us</a></li>
+          <li><a onclick="handleRedirect(linkFor('applications/', true) + '?rel=staff', '_self');" class="nav-link">Staff</a></li>
         </ul>
       </div>
       <a onclick="handleRedirect(linkFor('', true), '_self');" class="nav-logo">
@@ -42,6 +42,7 @@
             Sign in with Discord
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 0L9 1L11.2929 3.29289L6.2929 8.29289L7.70711 9.70711L12.7071 4.7071L15 7L16 6V0H10Z" fill="#f0ece6"/><path d="M1 2H6V4H3V13H12V10H14V15H1V2Z" fill="#f0ece6"/></svg>
           </a>
+          <a onclick="handleRedirect(linkFor('applications/', true) + '?rel=staff', '_self');" class="btn-ghost" style="display: none; cursor: pointer;" id="altbutton">Staff Applications</a>
         </div>
       </div>
       <div class="landing-scroll">
@@ -58,7 +59,7 @@
     <footer class="footer" id="footer"></footer>
   </body>
 
-  <script src="../global/utils.js?r=1"></script>
+  <script src="../global/utils.js"></script>
   <script src="../global/network.js?r=7"></script>
-  <script src="script.js?r=141"></script>
+  <script src="script.js?r=1"></script>
 </html>

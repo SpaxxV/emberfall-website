@@ -1,4 +1,4 @@
-const urlLoc = "https://solarflareciv.com/"
+const urlLoc = "https://solarflareciv.com/";
 // const urlLoc = "H:/Emberfall/Client/";
 const appendIndex = false;
 function linkFor(page, index) {
@@ -57,7 +57,7 @@ footerBuilder([
             {display: "About Us", url: linkFor("", true) + "#about"},
             {display: "Support Us", url: linkFor("", true) + "#support"},
             {display: "Staff", url: linkFor("", true) + "#staff"},
-            {display: "Discord", url: "https://discord.gg/solarflareciv", newtab: true}
+            {display: "Discord", url: "https://discord.gg/nusrfCkHDZ", newtab: true}
         ]
     },
     {

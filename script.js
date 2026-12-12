@@ -30,20 +30,6 @@ const observer = new IntersectionObserver((entries) => {
 
 reveals.forEach(el => observer.observe(el));
 
-const track = document.getElementById("staffTrack");
-const cardW = 260 + 24;
-let staffIndex = 0;
-const maxCards = track.children.length;
-
-function slideStaff(dir) {
-    dir *= Math.max(1, Math.floor(track.parentElement.clientWidth / cardW));
-    console.log(dir);
-    const visibleCards = Math.floor(track.parentElement.offsetWidth / cardW);
-    const maxIndex = Math.max(0, maxCards - visibleCards);
-    staffIndex = Math.max(0, Math.min(staffIndex + dir, maxIndex));
-    track.style.transform = `translateX(-${staffIndex * cardW}px)`;
-}
-
 function toggleAbout() {
     const extra = document.getElementById("aboutExtra");
     const arrow = document.getElementById("readMoreArrow");
@@ -73,24 +59,37 @@ setInterval(() => {
     }, 1000);
 }, 5000);
 
-externalGetRequest("https://discord.com/api/v10/invites/solarflareciv?with_counts=true&with_expiration=true", (res) => {
+externalGetRequest("https://discord.com/api/v10/invites/nusrfCkHDZ?with_counts=true&with_expiration=true", (res) => {
     if (res.approximate_member_count) {
         document.getElementById("online-count").innerHTML = res.approximate_presence_count + " Online";
         document.getElementById("member-count").innerHTML = res.approximate_member_count + " Members";
     }
 })
 
-function staffBuilder(obj) {
-    track.innerHTML += 
-            `<div class="staff-card">
-              <img src="./images/staff/` + obj.name.toLowerCase().split(" ").join("_") + `.` + obj.imgType + `" alt="` + obj.name + `" class="staff-pfp"/>
-              <div class="staff-role">` + obj.role + `</div>
-              <div class="staff-name">` + obj.name + `</div>
-              <div class="staff-desc">` + obj.desc + `</div>
-            </div>`;
-}
+const canvas = document.getElementById("support-canvas");
+const ctx = canvas.getContext("2d");
+let fontSize = 20;
 
-staffBuilder({imgType: "png", name: "SpaxxV", role: "Owner", desc: "Current owner of Solarflare, also works as the lead developer. Outside of the server, speedruns Minecraft & plays Geometry Dash."});
-staffBuilder({imgType: "gif", name: "Spocxii", role: "Admin", desc: "Solarflare's official sound designer. Possibly the WORST PvPer on the staff team."});
-staffBuilder({imgType: "png", name: "Astrid", role: "Admin", desc: "Constantly both scared and a Minecraft nerd. Frequently asks, \"who would even join solarflare staff team?\""});
-staffBuilder({imgType: "png", name: "Daturkey2", role: "Admin", desc: "Solarflare's local quick drop. I have a wife though."});
+const canvasResize = () => {
+    canvas.width = canvas.clientWidth;
+    canvas.height = canvas.clientHeight;
+    fontSize = Math.floor(canvas.width / 15);
+}
+window.addEventListener("resize", canvasResize);
+canvasResize();
+
+const supporterInfo = [];
+
+function animate(dt) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (supporterInfo.length == 0) {
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "center";
+        ctx.font = fontSize + "px Bebas Neue";
+        ctx.fillText("No Supporters Here Yet :(", canvas.width / 2, canvas.height / 2, canvas.width);
+    } else {
+
+    }
+    requestAnimationFrame(animate);
+}
+animate();
