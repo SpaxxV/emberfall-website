@@ -609,9 +609,15 @@ section {
     align-items: center;
 }
 
+.support-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
 #support-canvas {
-    width: 100%;
-    height: 100%;
+    width: 480px;
+    height: 300px;
     background-color: var(--bg);
 }
 

@@ -78,17 +78,46 @@ const canvasResize = () => {
 window.addEventListener("resize", canvasResize);
 canvasResize();
 
-const supporterInfo = [];
+let supporterInfo = [];
+const addedFonts = [];
+
+internalGetRequest("supporters.json", {}, res => supporterInfo = JSON.parse(res));
 
 function animate(dt) {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.textAlign = "center";
     if (supporterInfo.length == 0) {
         ctx.fillStyle = "#ffffff";
-        ctx.textAlign = "center";
         ctx.font = fontSize + "px Bebas Neue";
         ctx.fillText("No Supporters Here Yet :(", canvas.width / 2, canvas.height / 2, canvas.width);
     } else {
-
+        const lineGap = fontSize;
+        let cur = (canvas.height / 2) - (lineGap * supporterInfo.length) / 2;
+        ctx.fillStyle = "#ffffff";
+        ctx.font = fontSize + "px Bebas Neue";
+        ctx.fillText("Supporters:", canvas.width / 2, cur, canvas.width);
+        cur += lineGap;
+        for (let i = 0; i < supporterInfo.length; i++) {
+            if (supporterInfo[i].color != undefined) {
+                ctx.fillStyle = supporterInfo[i].color;
+            } else {
+                ctx.fillStyle = "#ffffff";
+            }
+            if (supporterInfo[i].font != undefined) {
+                if (!addedFonts.includes(supporterInfo[i].font.uri)) {
+                    addedFonts.push(supporterInfo[i].font.uri);
+                    let link = document.createElement("link");
+                    link.rel = "stylesheet";
+                    link.href = supporterInfo[i].font.uri;
+                    document.getElementsByTagName("head")[0].appendChild(link);
+                }
+                ctx.font = fontSize + "px " + supporterInfo[i].font.canon;
+            } else {
+                ctx.font = fontSize + "px Bebas Neue";
+            }
+            ctx.fillText(supporterInfo[i].name, canvas.width / 2, cur, canvas.width);
+            cur += lineGap;
+        }
     }
     requestAnimationFrame(animate);
 }
